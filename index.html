@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+    <title>Chandra Teja & Surya Tejaswini — Engagement</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Great+Vibes&family=Josefin+Sans:wght@200;300;400&family=Cinzel+Decorative:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --sky: #ddeeff;
+            --sky-light: #eef6ff;
+            --sky-mid: #c4dff5;
+            --sky-deep: #7fb3d9;
+            --rose: #e8657a;
+            --rose-light: #f5c0ca;
+            --rose-pale: #fce8ec;
+            --rose-deep: #c94060;
+            --blush: #fde8ef;
+            --cream: #f8f4ff;
+            --white: #ffffff;
+            --gold: #b08850;
+            --text-dark: #1a2c3d;
+            --text-mid: #3d5a73;
+            --text-soft: #6b8fa8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--sky-light);
+            color: var(--text-dark);
+            font-family: 'Josefin Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Disable scroll while loader is visible */
+        body.loading {
+            overflow: hidden;
+        }
+
+        /* ─── PRELOADER ─── */
+        #loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: linear-gradient(160deg, #0d2137 0%, #1a3a5c 40%, #0a1e30 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 1s ease, visibility 1s ease;
+        }
+        #loader.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+
+        .l-om {
+            font-size: 40px;
+            line-height: 1;
+            margin-bottom: 10px;
+            animation: glow-pulse 1.2s ease-in-out infinite;
+            filter: drop-shadow(0 0 18px rgba(176,136,80,0.7));
+            border-radius: 20px;
+        }
+        .l-mantra {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(13px, 3.5vw, 17px);
+            color: rgba(232, 213, 163, 0.9);
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 4px;
+            font-style: italic;
+        }
+        .l-mantra-2 {
+            font-size: clamp(10px, 2.5vw, 12px);
+            letter-spacing: 5px;
+            color: rgba(180, 140, 80, 0.6);
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+        .l-names {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(22px, 6vw, 32px);
+            color: rgba(200,220,255,0.85);
+            text-align: center;
+            margin-bottom: 4px;
+        }
+        .l-bar { width: 160px; height: 1px; background: rgba(180,140,80,0.2); overflow: hidden; margin: 0 auto; }
+        .l-bar i {
+            display: block; height: 100%;
+            background: linear-gradient(90deg, transparent, #b08850, transparent);
+            animation: lb 1s ease forwards 0.2s;
+            transform: translateX(-100%);
+        }
+        @keyframes lb { to { transform: translateX(100%); } }
+        @keyframes glow-pulse {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.07); }
+        }
+
+        /* ─── PETAL CANVAS — fixed, covers everything ─── */
+        #petals-canvas {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none; 
+            z-index: 2;
+
+        }
+
+        /* ─── HERO ─── */
+        .hero {
+            position: relative;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 20px 90px;
+            background:
+                radial-gradient(ellipse 130% 90% at 50% -10%, #c4e0ff 0%, transparent 60%),
+                radial-gradient(ellipse 80% 60% at 20% 80%, #fce0e8 0%, transparent 50%),
+                radial-gradient(ellipse 80% 60% at 80% 80%, #c4e0ff 0%, transparent 50%),
+                linear-gradient(180deg, #eef6ff 0%, #f8f0ff 50%, #fde8ef 100%);
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -80px; left: 50%;
+            transform: translateX(-50%);
+            width: min(700px, 130vw);
+            height: min(700px, 130vw);
+            border-radius: 50%;
+            border: 1px solid rgba(127,179,217,0.25);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: -30px; left: 50%;
+            transform: translateX(-50%);
+            width: min(520px, 100vw);
+            height: min(520px, 100vw);
+            border-radius: 50%;
+            border: 1px solid rgba(232,101,122,0.15);
+            pointer-events: none;
+        }
+
+        .branch { position: absolute; pointer-events: none; z-index: 0; }
+        .branch-tl { top: 0; left: 0; width: clamp(120px,30vw,200px); opacity: 0.6; }
+        .branch-tr { top: 0; right: 0; width: clamp(120px,30vw,200px); opacity: 0.6; transform: scaleX(-1); }
+        .branch-bl { bottom: 0; left: 0; width: clamp(110px,28vw,180px); opacity: 0.5; transform: scaleY(-1); }
+        .branch-br { bottom: 0; right: 0; width: clamp(110px,28vw,180px); opacity: 0.5; transform: scale(-1,-1); }
+
+        .hero-inner {
+            position: relative; z-index: 2;
+            max-width: 560px; width: 100%;
+        }
+
+        .tagline {
+            font-size: clamp(8px, 2.5vw, 10px);
+            font-weight: 400;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--sky-deep);
+            margin-bottom: 14px;
+            opacity: 0;
+            animation: fadeUp 1s 0.4s forwards;
+        }
+
+        .divider-rose {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; margin: 10px auto;
+            opacity: 0; animation: fadeUp 1s 0.6s forwards;
+        }
+        .divider-rose span { width: 50px; height: 1px; background: linear-gradient(90deg, transparent, var(--rose-light), transparent); display: block; }
+        .divider-rose .sym { font-size: 16px; color: var(--rose); }
+
+        .invite-text {
+            font-size: clamp(9px, 2.5vw, 11px);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--text-mid);
+            line-height: 2;
+            opacity: 0;
+            animation: fadeUp 1s 0.8s forwards;
+            padding-top: 14px;
+        }
+        .invite-text em { color: var(--rose); font-style: normal; letter-spacing: 1px; }
+
+        .couple-names {
+            margin: 22px 0 18px;
+            opacity: 0;
+            animation: fadeUp 1.2s 1s forwards;
+        }
+        .groom-surname {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(22px, 6vw, 34px);
+            color: var(--sky-deep);
+            display: block; line-height: 1.2;
+        }
+        .groom-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 10vw, 62px);
+            font-weight: 300;
+            color: var(--text-dark);
+            display: block; line-height: 1; letter-spacing: -1px;
+            font-style: italic;
+        }
+        .ampersand {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(32px, 9vw, 52px);
+            color: var(--rose);
+            display: block; margin: 6px 0; line-height: 1;
+        }
+        .bride-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(34px, 10vw, 62px);
+            font-weight: 300;
+            color: var(--text-dark);
+            display: block; line-height: 1.1;
+            font-style: italic;
+        }
+        .bride-surname {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(24px, 7vw, 40px);
+            color: var(--sky-deep);
+            display: block; line-height: 1.2;
+        }
+
+        .date-band {
+            position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: center;
+            gap: 16px; margin: 24px 0 0;
+            opacity: 0; animation: fadeUp 1s 1.4s forwards;
+            flex-wrap: wrap;
+        }
+        .date-box {
+            text-align: center;
+            border: 1px solid rgba(127,179,217,0.4);
+            padding: 14px 22px;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(127,179,217,0.15);
+        }
+        .date-box .day { font-size: 9px; letter-spacing: 5px; color: var(--sky-deep); margin-bottom: 4px; }
+        .date-box .num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(44px, 12vw, 56px);
+            font-weight: 300;
+            color: var(--text-dark); line-height: 1;
+        }
+        .date-box .month-year { font-size: 9px; letter-spacing: 4px; color: var(--text-mid); margin-top: 4px; }
+        .sep-line { width: 1px; height: 70px; background: linear-gradient(to bottom, transparent, var(--rose-light), transparent); }
+        .time-box { text-align: center; }
+        .time-box .clock-icon { font-size: 26px; color: var(--rose); display: block; margin-bottom: 6px; }
+        .time-box .time {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 6vw, 28px);
+            font-weight: 400;
+            color: var(--text-dark);
+        }
+        .time-box .onwards { font-size: 9px; letter-spacing: 4px; color: var(--rose); margin-top: 4px; }
+
+        /* ─── SCROLL CUE ─── */
+        .scroll-cue {
+            position: absolute;
+            bottom: 24px;
+            left: 0; right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 3;
+            opacity: 0;
+            animation: fadeUp 1s 2.2s forwards;
+        }
+        .scroll-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 50px;
+            box-shadow: 0 4px 20px rgba(232,101,122,0.45), 0 0 0 4px rgba(232,101,122,0.15);
+            animation: scroll-pulse 2s ease-in-out infinite 2.5s;
+        }
+        .scroll-badge span { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; font-weight: 400; }
+        .scroll-badge .arrow-icon { font-size: 14px; animation: bounce-down 1.4s ease-in-out infinite; }
+        @keyframes scroll-pulse {
+            0%,100% { box-shadow: 0 4px 20px rgba(232,101,122,0.45), 0 0 0 4px rgba(232,101,122,0.15); }
+            50% { box-shadow: 0 6px 28px rgba(232,101,122,0.65), 0 0 0 8px rgba(232,101,122,0.1); }
+        }
+        @keyframes bounce-down {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(4px); }
+        }
+
+        /* ─── COUNTDOWN ─── */
+        .countdown-wrap {
+            position: relative; z-index: 1;
+            padding: 60px 20px 50px;
+            background: linear-gradient(180deg, #fde8ef 0%, #eef6ff 50%, #fde8ef 100%);
+        }
+        .countdown-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+        .section-label { font-size: 9px; letter-spacing: 6px; text-transform: uppercase; color: var(--sky-deep); margin-bottom: 14px; }
+        .countdown-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 6vw, 34px);
+            font-weight: 300;
+            color: var(--text-dark); margin-bottom: 32px; line-height: 1.4;
+        }
+        .countdown-title em { font-style: italic; color: var(--rose); }
+
+        .countdown-grid {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: nowrap;
+            overflow: hidden;
+        }
+        .cd-unit { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+        .cd-box {
+            width: clamp(60px, 17vw, 80px);
+            height: clamp(60px, 17vw, 80px);
+            border: 1px solid rgba(127,179,217,0.4);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            display: flex; align-items: center; justify-content: center;
+            position: relative; overflow: hidden;
+            box-shadow: 0 2px 16px rgba(127,179,217,0.15);
+        }
+        .cd-box::before {
+            content: ''; position: absolute; inset: 4px;
+            border: 1px solid rgba(232,101,122,0.1);
+            border-radius: 4px; pointer-events: none;
+        }
+        .cd-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(28px, 8vw, 40px);
+            font-weight: 300; color: var(--text-dark);
+            line-height: 1; position: relative; z-index: 1;
+        }
+        .cd-num.flip { animation: numFlip 0.35s ease; }
+        @keyframes numFlip {
+            0% { transform: translateY(0); opacity: 1; }
+            40% { transform: translateY(-10px); opacity: 0; }
+            60% { transform: translateY(8px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .cd-lbl { font-size: 7px; letter-spacing: 3px; color: var(--rose); text-transform: uppercase; margin-top: 6px; }
+        .cd-sep {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(22px, 6vw, 28px);
+            color: rgba(127,179,217,0.5);
+            margin-bottom: 18px; line-height: 1;
+            align-self: flex-start; padding-top: 16px;
+            flex-shrink: 0;
+        }
+        .countdown-done {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(26px, 7vw, 40px);
+            color: var(--rose); display: none;
+        }
+
+        /* ─── SECTIONS ─── */
+        section {
+            position: relative; z-index: 1;
+            padding: 40px 20px; max-width: 700px;
+            margin: 0 auto; text-align: center;
+        }
+        .section-heading {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(26px, 7vw, 42px);
+            font-weight: 300; color: var(--text-dark);
+            line-height: 1.3; margin-bottom: 20px;
+        }
+        .section-heading em { font-style: italic; color: var(--rose); }
+        .section-body { font-size: 12px; letter-spacing: 1.5px; line-height: 2.1; color: var(--text-soft); font-weight: 300; }
+
+        /* ─── VENUE ─── */
+        .venue-section { background: linear-gradient(180deg, #eef6ff 0%, #fde8ef 50%, #eef6ff 100%); }
+        .venue-card {
+            border: 1px solid rgba(127,179,217,0.35);
+            border-radius: 12px;
+            padding: 32px 24px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(12px);
+            margin: 24px 0;
+            position: relative;
+            box-shadow: 0 8px 32px rgba(127,179,217,0.1), 0 2px 8px rgba(232,101,122,0.07);
+        }
+        .venue-card::before {
+            content: ''; position: absolute; inset: 6px;
+            border: 1px solid rgba(232,101,122,0.1);
+            border-radius: 8px; pointer-events: none;
+        }
+        .venue-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(17px, 4.5vw, 24px);
+            font-weight: 400; color: var(--text-dark);
+            letter-spacing: 1.5px; margin-bottom: 8px;
+        }
+        .venue-address { font-size: 11px; letter-spacing: 3px; color: var(--rose); margin-bottom: 22px; line-height: 1.9; }
+        .map-btn {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: linear-gradient(135deg, var(--text-dark) 0%, var(--text-mid) 100%);
+            color: white; padding: 12px 28px;
+            border-radius: 2px; font-size: 9px; letter-spacing: 4px;
+            text-transform: uppercase; text-decoration: none;
+            transition: all 0.3s ease;
+            font-family: 'Josefin Sans', sans-serif;
+        }
+        .map-btn:hover, .map-btn:active {
+            background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 28px rgba(232,101,122,0.35);
+        }
+
+        /* ─── BLESSINGS ─── */
+        .blessings-text {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(22px, 6vw, 36px);
+            color: var(--rose); line-height: 1.8; margin: 20px 0;
+        }
+
+        /* ─── FOOTER ─── */
+        footer {
+            position: relative; z-index: 1;
+            text-align: center; padding: 40px 20px 56px;
+            border-top: 1px solid rgba(127,179,217,0.25);
+            background: linear-gradient(180deg, #fde8ef 0%, #eef6ff 100%);
+        }
+        .footer-heart {
+            font-size: 22px; animation: heartbeat 1.5s infinite;
+            display: inline-block; color: var(--rose); margin-bottom: 14px;
+        }
+        footer p { font-size: 10px; letter-spacing: 3px; color: var(--sky-deep); }
+
+        /* ─── DIVIDER ─── */
+        .divider-blue {
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; margin: 14px auto;
+        }
+        .divider-blue span { width: 50px; height: 1px; background: linear-gradient(90deg, transparent, var(--sky-mid), transparent); display: block; }
+        .divider-blue .sym { font-size: 16px; color: var(--sky-deep); }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(28px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes heartbeat {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(1.22); }
+        }
+        .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.9s ease, transform 0.9s ease; }
+        .reveal.visible { opacity: 1; transform: none; }
+
+        @media (max-width: 420px) {
+            .sep-line { height: 50px; }
+            .cd-sep { font-size: 18px; padding-top: 14px; }
+            .date-band { gap: 10px; }
+        }
+    </style>
+</head>
+<body class="loading">
+
+<!-- PRELOADER -->
+<div id="loader">
+    <div class="l-om">🕉️</div>
+    <!-- <div class="l-mantra">ॐ गं गणपतये नमः</div> -->
+    <div class="l-mantra-2">Om Gam Ganapataye Namah</div>
+    <div class="l-names">Chandra Teja & Surya Tejaswini</div>
+    <div class="l-bar"><i></i></div>
+</div>
+
+<!-- PETAL CANVAS — fixed so it appears over all sections -->
+<canvas id="petals-canvas"></canvas>
+
+<!-- HERO -->
+<div class="hero">
+    <!-- Corner branches -->
+    <svg class="branch branch-tl" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,220 Q40,160 80,100 Q120,40 160,0" stroke="#7fb3d9" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <path d="M30,180 Q50,155 70,130" stroke="#7fb3d9" stroke-width="1" fill="none" opacity="0.5"/>
+        <ellipse cx="72" cy="128" rx="14" ry="8" fill="#c4dff5" opacity="0.5" transform="rotate(-35,72,128)"/>
+        <ellipse cx="32" cy="178" rx="10" ry="6" fill="#f5c0ca" opacity="0.55" transform="rotate(-20,32,178)"/>
+        <ellipse cx="15" cy="200" rx="8" ry="5" fill="#f5c0ca" opacity="0.4" transform="rotate(-10,15,200)"/>
+        <circle cx="76" cy="124" r="5" fill="#f5c0ca" opacity="0.55"/>
+        <circle cx="34" cy="175" r="4" fill="#e8657a" opacity="0.4"/>
+        <path d="M100,80 Q118,60 140,40" stroke="#7fb3d9" stroke-width="0.8" fill="none" opacity="0.35"/>
+        <ellipse cx="142" cy="38" rx="11" ry="6" fill="#c4dff5" opacity="0.35" transform="rotate(-60,142,38)"/>
+    </svg>
+    <svg class="branch branch-tr" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,220 Q40,160 80,100 Q120,40 160,0" stroke="#7fb3d9" stroke-width="1.2" fill="none" opacity="0.6"/>
+        <path d="M30,180 Q50,155 70,130" stroke="#7fb3d9" stroke-width="1" fill="none" opacity="0.5"/>
+        <ellipse cx="72" cy="128" rx="14" ry="8" fill="#c4dff5" opacity="0.45" transform="rotate(-35,72,128)"/>
+        <ellipse cx="32" cy="178" rx="10" ry="6" fill="#f5c0ca" opacity="0.5" transform="rotate(-20,32,178)"/>
+        <circle cx="76" cy="124" r="5" fill="#f5c0ca" opacity="0.55"/>
+        <circle cx="34" cy="175" r="4" fill="#e8657a" opacity="0.4"/>
+    </svg>
+    <svg class="branch branch-bl" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 Q40,60 80,120 Q120,180 160,220" stroke="#7fb3d9" stroke-width="1.2" fill="none" opacity="0.5"/>
+        <ellipse cx="40" cy="70" rx="16" ry="9" fill="#f5c0ca" opacity="0.55" transform="rotate(20,40,70)"/>
+        <ellipse cx="70" cy="115" rx="20" ry="12" fill="#f5c0ca" opacity="0.6" transform="rotate(10,70,115)"/>
+        <circle cx="42" cy="68" r="6" fill="#e8657a" opacity="0.4"/>
+        <circle cx="72" cy="112" r="7" fill="#e8657a" opacity="0.45"/>
+    </svg>
+    <svg class="branch branch-br" viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,0 Q40,60 80,120 Q120,180 160,220" stroke="#7fb3d9" stroke-width="1.2" fill="none" opacity="0.5"/>
+        <ellipse cx="40" cy="70" rx="16" ry="9" fill="#f5c0ca" opacity="0.55" transform="rotate(20,40,70)"/>
+        <ellipse cx="70" cy="115" rx="20" ry="12" fill="#f5c0ca" opacity="0.6" transform="rotate(10,70,115)"/>
+        <circle cx="42" cy="68" r="6" fill="#e8657a" opacity="0.4"/>
+        <circle cx="72" cy="112" r="7" fill="#e8657a" opacity="0.45"/>
+    </svg>
+
+    <div class="hero-inner">
+        <p class="tagline">Together with their families</p>
+
+        <div class="divider-rose">
+            <span></span><span class="sym">✿</span><span></span>
+        </div>
+
+        <p class="invite-text">
+            From <em>Hi</em> to <em>Forever</em><br>
+            We joyfully invite you to witness<br>the beginning of forever
+        </p>
+
+        <div class="couple-names">
+            <span class="groom-surname">Chedalla</span>
+            <span class="groom-name">Chandra Teja</span>
+            <span class="ampersand">&</span>
+            <span class="bride-name">Surya Tejaswini</span>
+            <span class="bride-surname">Pemmireddy</span>
+        </div>
+
+        <div class="date-band">
+            <div class="date-box">
+                <div class="day">Thursday</div>
+                <div class="num">30</div>
+                <div class="month-year">April · 2026</div>
+            </div>
+            <div class="sep-line"></div>
+            <div class="time-box">
+                <span class="clock-icon">◷</span>
+                <div class="time">11:15 AM</div>
+                <div class="onwards">Onwards</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scroll cue — perfectly centered -->
+    <div class="scroll-cue">
+        <div class="scroll-badge">
+            <span>Scroll Down</span>
+            <span class="arrow-icon">▼</span>
+        </div>
+    </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-wrap reveal">
+    <div class="countdown-inner">
+        <p class="section-label">The moment approaches</p>
+        <h2 class="countdown-title">Counting down to<br><em>our next chapter</em></h2>
+        <div class="countdown-grid" id="countdown-grid">
+            <div class="cd-unit">
+                <div class="cd-box"><span class="cd-num" id="cd-days">00</span></div>
+                <div class="cd-lbl">Days</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+                <div class="cd-box"><span class="cd-num" id="cd-hours">00</span></div>
+                <div class="cd-lbl">Hours</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+                <div class="cd-box"><span class="cd-num" id="cd-mins">00</span></div>
+                <div class="cd-lbl">Mins</div>
+            </div>
+            <div class="cd-sep">:</div>
+            <div class="cd-unit">
+                <div class="cd-box"><span class="cd-num" id="cd-secs">00</span></div>
+                <div class="cd-lbl">Secs</div>
+            </div>
+        </div>
+        <div class="countdown-done" id="countdown-done">The celebration has begun! 🌸</div>
+    </div>
+</div>
+
+<!-- VENUE -->
+<section class="venue-section reveal" style="max-width:100%; padding:40px 20px;">
+    <div style="max-width:600px; margin:0 auto; text-align:center;">
+        <p class="section-label">Where it all starts</p>
+        <h2 class="section-heading">Find us here,<br><em>come celebrate</em></h2>
+        <div class="venue-card">
+            <div class="venue-name">Sree Sai Madhavananda Function Hall</div>
+            <div class="venue-address">Venkataya Palem, Draskharamam</div>
+            <a href="https://maps.app.goo.gl/ybApEaKfksRRKVDu9" target="_blank" class="map-btn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                </svg>
+                Get Directions
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- BLESSINGS -->
+<section class="reveal" style="padding-bottom:24px;">
+    <div class="blessings-text">
+        We look forward to<br>celebrating this beautiful day with you
+    </div>
+    <div class="divider-blue" style="margin-top:20px;">
+        <span></span><span class="sym">✿</span><span></span>
+    </div>
+    <p class="section-body" style="margin-top:18px; font-style:italic;">
+        Your presence is the greatest gift of all.
+    </p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-heart">♥</div>
+    <p>Teja & Teju · April 30, 2026</p>
+</footer>
+
+<script>
+// ─── PRELOADER ───
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('loader').classList.add('gone');
+        document.body.classList.remove('loading'); // re-enable scrolling
+    }, 1000);
+});
+
+// ─── COUNTDOWN — April 30 2026, 11:15 AM IST (UTC+5:30 → UTC 05:45) ───
+const TARGET = new Date('2026-04-30T05:45:00Z').getTime();
+const elDays  = document.getElementById('cd-days');
+const elHours = document.getElementById('cd-hours');
+const elMins  = document.getElementById('cd-mins');
+const elSecs  = document.getElementById('cd-secs');
+const elGrid  = document.getElementById('countdown-grid');
+const elDone  = document.getElementById('countdown-done');
+const prev    = { days:null, hours:null, mins:null, secs:null };
+
+function pad(n){ return String(n).padStart(2,'0'); }
+function flip(el, key, val){
+    const s = pad(val);
+    if(prev[key] !== s){
+        el.classList.remove('flip');
+        void el.offsetWidth;
+        el.classList.add('flip');
+        el.textContent = s;
+        prev[key] = s;
+    }
+}
+function tick(){
+    const diff = TARGET - Date.now();
+    if(diff <= 0){ elGrid.style.display='none'; elDone.style.display='block'; return; }
+    const t = Math.floor(diff/1000);
+    flip(elDays,  'days',  Math.floor(t/86400));
+    flip(elHours, 'hours', Math.floor(t/3600)%24);
+    flip(elMins,  'mins',  Math.floor(t/60)%60);
+    flip(elSecs,  'secs',  t%60);
+}
+tick(); setInterval(tick, 1000);
+
+// ─── ROSE & BLUE PETAL CANVAS — fixed, covers all sections ───
+const canvas = document.getElementById('petals-canvas');
+const ctx    = canvas.getContext('2d');
+function resize(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const COLORS = ['#f5c0ca','#e8657a','#fce8ec','#f9d0d8','#ffb3c1','#c4dff5','#ddeeff','#eef6ff','#b3d4f5'];
+
+const petals = [];
+const N = 30;
+for(let i=0;i<N;i++){
+    petals.push({
+        x: Math.random()*window.innerWidth,
+        y: Math.random()*window.innerHeight*1.2 - window.innerHeight*0.2,
+        size: 5 + Math.random()*9,
+        speedY: 0.45 + Math.random()*1,
+        speedX: (Math.random()-0.5)*0.6,
+        rotation: Math.random()*Math.PI*2,
+        rotSpeed: (Math.random()-0.5)*0.022,
+        opacity: 0.2 + Math.random()*0.4,
+        color: COLORS[Math.floor(Math.random()*COLORS.length)],
+        swing: Math.random()*Math.PI*2,
+        swingSpeed: 0.006 + Math.random()*0.012,
+        type: Math.random() > 0.45 ? 'petal' : 'round'
+    });
+}
+
+function drawPetal(p){
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rotation);
+    ctx.globalAlpha = p.opacity;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    if(p.type === 'petal'){
+        ctx.ellipse(0, 0, p.size, p.size*1.9, 0, 0, Math.PI*2);
+    } else {
+        ctx.arc(0, 0, p.size*0.75, 0, Math.PI*2);
+    }
+    ctx.fill();
+    ctx.restore();
+}
+
+function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for(const p of petals){
+        p.swing += p.swingSpeed;
+        p.x += Math.sin(p.swing)*0.45 + p.speedX;
+        p.y += p.speedY;
+        p.rotation += p.rotSpeed;
+        if(p.y > canvas.height+20){ p.y=-20; p.x=Math.random()*canvas.width; }
+        drawPetal(p);
+    }
+    requestAnimationFrame(animate);
+}
+animate();
+
+// ─── SCROLL REVEAL ───
+const obs = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
